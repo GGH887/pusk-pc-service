@@ -1,6 +1,6 @@
 # «Пуск» — мастерская по ремонту компьютеров
 
-**Итоговый проект · ДЗ 1**
+**Итоговый проект · ДЗ 1 и ДЗ 2**
 
 «Пуск» — внутренний веб-сервис компьютерной мастерской. Приёмщик оформляет заявки, согласует с клиентами перечень работ и срок ремонта, а затем отмечает выдачу техники.
 
@@ -32,7 +32,7 @@
 | --- | --- | --- | --- |
 | `id` | `bigint` | Нет | PK, генерируется автоматически |
 | `full_name` | `varchar(120)` | Нет | Непустая строка |
-| `phone` | `varchar(16)` | Нет | `UNIQUE`, международный формат с `+` и 8–15 цифрами |
+| `phone` | `varchar(16)` | Нет | `UNIQUE`, международный формат с `+` и 8–15 цифрами, первая цифра от 1 до 9 |
 
 ### `employees` — приёмщики
 
@@ -99,3 +99,103 @@
 ## Пример нормализации
 
 Названия работ и текущие цены вынесены в справочник `service_types`. Название «Чистка системы охлаждения» хранится в одной строке справочника, на которую ссылаются все заявки с этой работой. В позиции заявки хранится согласованная цена `unit_price`, чтобы обновление прайса не меняло сумму уже оформленных заявок.
+
+## ER-диаграмма
+
+```mermaid
+erDiagram
+    direction TB
+    clients ||..o{ devices : "владеет"
+    devices ||..o{ repair_orders : "поступает в ремонт"
+    employees ||..o{ repair_orders : "ведёт"
+    repair_orders ||--o{ order_services : "содержит"
+    service_types ||--o{ order_services : "используется в"
+
+    clients {
+        bigint id PK
+        varchar full_name
+        varchar phone UK
+    }
+    employees {
+        bigint id PK
+        varchar full_name
+    }
+    devices {
+        bigint id PK
+        bigint client_id FK
+        varchar inventory_code UK
+        varchar model
+        varchar serial_number
+    }
+    repair_orders {
+        bigint id PK
+        bigint device_id FK
+        bigint employee_id FK
+        text problem_description
+        timestamptz received_at
+        timestamptz promised_at
+        timestamptz handed_over_at
+        timestamptz cancelled_at
+    }
+    service_types {
+        bigint id PK
+        varchar name UK
+        numeric base_price
+    }
+    order_services {
+        bigint repair_order_id PK, FK
+        bigint service_type_id PK, FK
+        integer quantity
+        numeric unit_price
+    }
+```
+
+## Как создать и наполнить базу
+
+Откройте терминал в корне проекта. Команды рассчитаны на запущенный PostgreSQL и роль `postgres`. Если сервер использует другую роль или порт, укажите их в параметрах подключения. Для каждого запуска нужна новая пустая база.
+
+```sh
+createdb -h localhost -U postgres pusk
+psql -h localhost -U postgres -d pusk -v ON_ERROR_STOP=1 -f schema.sql
+psql -h localhost -U postgres -d pusk -v ON_ERROR_STOP=1 -f seed.sql
+```
+
+В pgAdmin можно создать базу `pusk` и выполнить оба файла по очереди в Query Tool этой базы, начиная с `schema.sql`.
+
+## Что есть в тестовых данных
+
+| Случай | Где посмотреть |
+| --- | --- |
+| Допустимый `NULL` | Заявки №18 и №21 открыты, срок и время выдачи ещё не указаны. У устройства `PK-019` неизвестен серийный номер |
+| Запись без связанных операций | Устройства `PK-023` и `PK-024` зарегистрированы, заявок по ним пока нет |
+| Границы периода | Заявка №2 принята ровно 1 ноября в 00:00 по Владивостоку. Она входит в ноябрьский отчёт по приёму. Заявка №24 принята 1 декабря в 00:00 и относится к следующему месяцу |
+| Группы с разными итогами | В ноябре Мария Комарова вела 4 принятые заявки, Никита Рябов — 3, Вера Литвинова — 2 |
+| Изменение состояния | Заявка №2 выдана позже обещанного срока, №11 отменена, а №9 всё ещё открыта |
+| Повторный приём устройства | Заявка №23 по `PK-001` открыта после выдачи устройства по заявке №1 |
+
+## Проверки ограничений
+
+Оба скрипта выполнены по очереди на пустой базе в PostgreSQL 18.7. Результаты `SELECT COUNT(*)` после загрузки данных:
+
+| Таблица | Строк |
+| --- | ---: |
+| `clients` | 20 |
+| `employees` | 20 |
+| `devices` | 24 |
+| `repair_orders` | 24 |
+| `service_types` | 20 |
+| `order_services` | 40 |
+
+После `seed.sql` две неверные вставки выполнены отдельно. PostgreSQL отклонил обе с указанными кодами ошибок.
+
+```sql
+-- Несуществующий клиент. Внешний ключ devices_client_fk, SQLSTATE 23503.
+INSERT INTO devices (client_id, inventory_code, model)
+VALUES (999999, 'PK-TEST', 'Тестовое устройство');
+
+-- Повтор телефона клиента №1. Ограничение clients_phone_unique, SQLSTATE 23505.
+INSERT INTO clients (full_name, phone)
+VALUES ('Тестовый клиент', '+12025550100');
+```
+
+Отдельно проверена попытка открыть вторую активную заявку по `PK-001`. Частичный уникальный индекс `repair_orders_one_open_per_device` отклонил вставку с `23505`.
