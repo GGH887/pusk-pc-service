@@ -1,5 +1,6 @@
--- 1. Журнал приёмки для главной страницы сотрудника в ДЗ 7.
--- Вход: 10 последних заявок. На данных seed.sql ожидаются №24…15 в этом порядке.
+-- Вывожу 10 последних заявок, чтобы приёмщик сразу видел, кто и что принёс.
+-- На тестовых данных первой идёт заявка №24, последней — №15.
+-- В ДЗ 7 покажу этот список на странице приёмки.
 SELECT r.id AS order_id, r.received_at, d.inventory_code, d.model,
        c.full_name AS client_name, e.full_name AS employee_name
 FROM repair_orders AS r
@@ -9,9 +10,8 @@ JOIN employees AS e ON e.id = r.employee_id
 ORDER BY r.received_at DESC, r.id DESC
 LIMIT 10;
 
--- 2. Найти открытые заявки по фрагменту модели устройства.
--- Вход: 'lenovo' → №21 и №23. Замените фрагмент на 'asus' → только №9.
--- Закрытые и отменённые заявки исключаются при обоих запусках.
+-- Ищу по названию модели среди заявок, которые ещё в работе.
+-- По 'lenovo' нашлись заявки №21 и №23, а по 'asus' — только №9.
 WITH input(fragment) AS (VALUES ('lenovo'))
 SELECT r.id AS order_id, d.inventory_code, d.model, r.problem_description
 FROM repair_orders AS r
@@ -21,10 +21,9 @@ WHERE d.model ILIKE '%' || input.fragment || '%'
   AND r.handed_over_at IS NULL AND r.cancelled_at IS NULL
 ORDER BY r.id;
 
--- 3. История ремонтов PK-001 на контрольную дату 10 декабря 2026 года.
--- Длительность считаем в календарных днях Владивостока до выдачи, отмены
--- или контрольной даты. Состояние определяется на конец указанного дня.
--- №23: дата выдачи NULL, «В работе», 10 дней. №1: выдан 31 октября, 3 дня.
+-- Смотрю, сколько дней ноутбук PK-001 провёл в мастерской по каждой заявке.
+-- По заявке №1 его выдали через 3 дня. По №23 даты выдачи пока нет,
+-- поэтому считаю до 10 декабря 2026 года. Получается 10 дней в работе.
 WITH input(inventory_code, report_date) AS (VALUES ('PK-001', DATE '2026-12-10')),
 history AS (
     SELECT r.id, i.report_date,
