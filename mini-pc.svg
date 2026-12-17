@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 158" fill="none">
+  <defs>
+    <linearGradient id="lid" x2=".85" y2="1">
+      <stop stop-color="#687792"/><stop offset=".55" stop-color="#35415b"/><stop offset="1" stop-color="#20283c"/>
+    </linearGradient>
+    <linearGradient id="body">
+      <stop stop-color="#252d42"/><stop offset=".47" stop-color="#45516c"/><stop offset=".51" stop-color="#172036"/><stop offset="1" stop-color="#303954"/>
+    </linearGradient>
+    <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="skewY(-23)">
+      <rect width="3" height="3" fill="#0c1429" rx=".8"/>
+    </pattern>
+    <filter id="blur" x="-40%" y="-80%" width="180%" height="260%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <path d="m17 102 95-33 92 26-91 48Z" fill="#324ea2" opacity=".35" filter="url(#blur)"/>
+  <path d="M24 55h171v38q0 6-7 9l-69 31q-7 3-15 0l-73-29q-7-3-7-9Z" fill="#111b30"/>
+  <path d="M24 55h171v34q0 6-7 9l-69 31q-7 3-15 0l-73-29q-7-3-7-9Z" fill="url(#body)"/>
+  <path d="m120 98 69-30v24l-69 30Z" fill="url(#mesh)"/>
+  <path d="M24 54q0-4 8-7l69-26q7-3 15 0l71 25q8 3 8 8v6q0 4-7 7l-69 30q-8 3-16 0L31 69q-7-3-7-8Z" fill="#121b31"/>
+  <path d="m31 49 70-27q7-3 15 0l71 25q13 5 0 11l-69 29q-7 3-15 0L31 59q-13-5 0-10Z" stroke="#73809a" stroke-width="1.4" fill="url(#lid)"/>
+  <path d="m30 61 73 28q8 3 16 0l69-29" stroke="#8794a7" opacity=".6"/>
+  <g transform="matrix(1 .4 0 1 34 76)">
+    <rect width="16" height="9" rx="1.7" fill="#10172b" stroke="#657189"/>
+    <rect x="2" y="3" width="12" height="3" fill="#488eff"/>
+    <rect x="21" width="16" height="9" rx="1.7" fill="#10172b" stroke="#657189"/>
+    <rect x="23" y="3" width="12" height="3" fill="#488eff"/>
+    <circle cx="46" cy="5" r="3.6" fill="#090f22" stroke="#8591ac"/>
+    <rect x="57" y="-2" width="12" height="14" rx="3" fill="#15203c" stroke="#5a708d"/>
+    <circle cx="63" cy="5" r="3" stroke="#48e4ff" stroke-width="1.5"/>
+  </g>
+</svg>
