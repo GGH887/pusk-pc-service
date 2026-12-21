@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Приёмка техники — Пуск</title>
+  <title>Приёмка техники - Пуск</title>
   <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -37,8 +39,9 @@
         <a href="#approval"><svg class="icon" aria-hidden="true"><use href="#i-form"/></svg>Согласование</a>
         <a href="#report"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Просрочки</a>
       </nav>
-      <div class="user"><span class="avatar" aria-hidden="true">ПК</span>
-        <div>Полина Кузнецова<small>Приёмщик</small></div>
+      <div class="user">
+        <span class="avatar"><img src="avatar.png" alt="Артур Ревякин" width="512" height="512"></span>
+        <div>Артур Ревякин<small>Приёмщик</small></div>
       </div>
     </div>
   </header>
@@ -52,10 +55,11 @@
     <div class="workspace">
       <section class="panel orders" id="orders" aria-labelledby="orders-title">
         <div class="panel-heading">
-          <h2 id="orders-title">Последние заявки <span class="count">10</span></h2>
-          <label class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-            <input type="search" aria-label="Поиск по номеру, модели или клиенту" placeholder="Номер, модель или клиент">
-          </label>
+          <h2 id="orders-title">Последние заявки <span class="count" id="count" aria-live="polite">0</span></h2>
+          <div class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="search" type="search" aria-label="Поиск по номеру, модели или клиенту" placeholder="Номер, модель или клиент">
+            <button type="button" class="link" id="reset" hidden>Сбросить</button>
+          </div>
         </div>
         <table aria-labelledby="orders-title" aria-describedby="hint">
           <thead>
@@ -67,196 +71,57 @@
               <th scope="col">Статус</th>
             </tr>
           </thead>
-          <tbody>
-              <tr>
-                <th scope="row">
-                  <label><input type="radio" name="order_id" value="24" form="agreement" aria-label="Заявка №24" disabled>№24</label>
-                </th>
-                <td class="device">
-                  <div><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><div>ASUS VivoBook 15 X512<small>PK-002</small></div></div>
-                </td>
-                <td class="people">Максим Власов<small>Никита Рябов</small></td>
-                <td class="received"><time datetime="2026-12-01T00:00+10:00">01.12.2026<small>00:00</small></time></td>
-                <td class="state"><span class="badge active">В работе</span></td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <label><input type="radio" name="order_id" value="23" form="agreement" aria-label="Заявка №23" disabled>№23</label>
-                </th>
-                <td class="device">
-                  <div><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><div>Lenovo ThinkPad T480<small>PK-001</small></div></div>
-                </td>
-                <td class="people">Алина Соколова<small>Мария Комарова</small></td>
-                <td class="received"><time datetime="2026-11-30T19:45+10:00">30.11.2026<small>19:45</small></time></td>
-                <td class="state"><span class="badge active">В работе</span></td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <label><input type="radio" name="order_id" value="22" form="agreement" aria-label="Заявка №22" disabled>№22</label>
-                </th>
-                <td class="device">
-                  <div><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><div>MSI Modern 14 B11M<small>PK-022</small></div></div>
-                </td>
-                <td class="people">Максим Власов<small>Жанна Фролова</small></td>
-                <td class="received"><time datetime="2026-11-29T12:50+10:00">29.11.2026<small>12:50</small></time></td>
-                <td class="state"><span class="badge done">Выдано</span></td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <label><input id="order-21" type="radio" name="order_id" value="21" form="agreement" aria-label="Заявка №21">№21</label>
-                </th>
-                <td class="device">
-                  <div><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><div>Lenovo ThinkPad X1 Carbon Gen 8<small>PK-021</small></div></div>
-                </td>
-                <td class="people">Алина Соколова<small>Богдан Ефремов</small></td>
-                <td class="received"><time datetime="2026-11-28T11:20+10:00">28.11.2026<small>11:20</small></time></td>
-                <td class="state"><span class="badge pending">Без срока</span></td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <label><input type="radio" name="order_id" value="20" form="agreement" aria-label="Заявка №20" disabled>№20</label>
-                </th>
-                <td class="device">
-                  <div><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><div>HP Victus 16<small>PK-020</small></div></div>
-                </td>
-                <td class="people">Алексей Белов<small>Инна Захарова</small></td>
-                <td class="received"><time datetime="2026-11-26T16:30+10:00">26.11.2026<small>16:30</small></time></td>
-                <td class="state"><span class="badge active">В работе</span></td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <label><input type="radio" name="order_id" value="19" form="agreement" aria-label="Заявка №19" disabled>№19</label>
-                </th>
-                <td class="device">
-                  <div><svg class="icon" aria-hidden="true"><use href="#i-desktop"/></svg><div>Домашний ПК на AMD Ryzen 5 5600<small>PK-019</small></div></div>
-                </td>
-                <td class="people">Юлия Белова<small>Сергей Гордеев</small></td>
-                <td class="received"><time datetime="2026-11-23T13:00+10:00">23.11.2026<small>13:00</small></time></td>
-                <td class="state"><span class="badge active">В работе</span></td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <label><input id="order-18" type="radio" name="order_id" value="18" form="agreement" aria-label="Заявка №18" checked>№18</label>
-                </th>
-                <td class="device">
-                  <div><svg class="icon" aria-hidden="true"><use href="#i-mini"/></svg><div>Intel NUC 11<small>PK-018</small></div></div>
-                </td>
-                <td class="people">Борис Смирнов<small>Полина Кузнецова</small></td>
-                <td class="received"><time datetime="2026-11-20T09:10+10:00">20.11.2026<small>09:10</small></time></td>
-                <td class="state"><span class="badge pending">Без срока</span></td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <label><input type="radio" name="order_id" value="17" form="agreement" aria-label="Заявка №17" disabled>№17</label>
-                </th>
-                <td class="device">
-                  <div><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><div>Lenovo Legion 5 15ACH6<small>PK-017</small></div></div>
-                </td>
-                <td class="people">Кира Акимова<small>Григорий Ковалёв</small></td>
-                <td class="received"><time datetime="2026-11-18T17:00+10:00">18.11.2026<small>17:00</small></time></td>
-                <td class="state"><span class="badge done">Выдано</span></td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <label><input type="radio" name="order_id" value="16" form="agreement" aria-label="Заявка №16" disabled>№16</label>
-                </th>
-                <td class="device">
-                  <div><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><div>HP EliteBook 840 G7<small>PK-016</small></div></div>
-                </td>
-                <td class="people">Роман Ким<small>Елизавета Котова</small></td>
-                <td class="received"><time datetime="2026-11-16T11:30+10:00">16.11.2026<small>11:30</small></time></td>
-                <td class="state"><span class="badge done">Выдано</span></td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <label><input type="radio" name="order_id" value="15" form="agreement" aria-label="Заявка №15" disabled>№15</label>
-                </th>
-                <td class="device">
-                  <div><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><div>Acer Swift 3 SF314<small>PK-015</small></div></div>
-                </td>
-                <td class="people">Елена Цветкова<small>Олег Гусев</small></td>
-                <td class="received"><time datetime="2026-11-14T14:30+10:00">14.11.2026<small>14:30</small></time></td>
-                <td class="state"><span class="badge done">Выдано</span></td>
-              </tr>
-          </tbody>
+          <tbody id="rows"></tbody>
         </table>
+        <p id="empty" role="status" hidden>Заявок не найдено. Измените запрос или сбросьте поиск.</p>
         <div class="order-hint">
           <p id="hint">Для согласования выберите заявку со статусом «Без срока».</p>
-          <div class="jump">
-            <a class="nuc" href="#order-18">К заявке №18</a>
-            <a class="thinkpad" href="#order-21">К заявке №21</a>
-          </div>
+          <div id="pending"></div>
         </div>
       </section>
       <section class="panel approval" id="approval" aria-labelledby="form-title">
-        <h2 id="form-title">Согласование ремонта</h2>
-        <form id="agreement">
-          <div class="summary nuc">
-            <div>
-              <strong>Заявка №18</strong>
-              <h3>Intel NUC 11</h3>
-              <span>PK-018</span>
-              <p><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg>Борис Смирнов</p>
-            </div>
-            <img src="mini-pc.svg" width="164" height="118" alt="">
+        <h2 id="form-title" tabindex="-1">Согласование ремонта</h2>
+        <p id="choose" hidden>Выберите заявку в списке, чтобы посмотреть её детали.</p>
+        <div id="summary" class="summary">
+          <div>
+            <strong id="number"></strong>
+            <h3 id="model"></h3>
+            <span id="code"></span>
+            <p><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg><span id="client"></span></p>
           </div>
-          <div class="summary thinkpad">
-            <div>
-              <strong>Заявка №21</strong>
-              <h3>Lenovo ThinkPad X1 Carbon Gen 8</h3>
-              <span>PK-021</span>
-              <p><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg>Алина Соколова</p>
-            </div>
-          </div>
-
+          <img src="mini-pc.svg" id="picture" width="164" height="118" alt="">
+        </div>
+        <p id="problem"></p>
+        <form id="agreement" novalidate>
           <fieldset>
             <legend>Срок выдачи</legend>
             <div class="deadline">
-              <label class="nuc">Дата
-                <input name="promised_date" type="date" value="2026-11-25" min="2026-11-20">
-              </label>
-              <label class="thinkpad">Дата
-                <input name="promised_date_21" type="date" value="2026-11-30" min="2026-11-28">
+              <label>Дата
+                <input id="date" type="date" required aria-describedby="deadline-error">
               </label>
               <label>Время
-                <input name="promised_time" type="time" value="18:00">
+                <input id="time" type="time" required aria-describedby="deadline-error">
               </label>
             </div>
+            <p class="error" id="deadline-error" role="alert"></p>
           </fieldset>
-
-          <fieldset>
+          <fieldset aria-describedby="services-error">
             <legend>Работы и стоимость</legend>
-            <div class="services">
-              <label class="service">
-                <input type="checkbox" name="service_type_id" value="1" checked>
-                <span>Диагностика устройства</span>
-                <span class="qty">1 шт.</span>
-                <span class="price">700 ₽</span>
-              </label>
-              <label class="service">
-                <input type="checkbox" name="service_type_id" value="19" checked>
-                <span>Обновление BIOS</span>
-                <span class="qty">1 шт.</span>
-                <span class="price">1 000 ₽</span>
-              </label>
-              <label class="service">
-                <input type="checkbox" name="service_type_id" value="20">
-                <span>Стресс-тест после ремонта</span>
-                <span class="qty">1 шт.</span>
-                <span class="price">600 ₽</span>
-              </label>
-            </div>
+            <div class="services" id="services"></div>
+            <p class="error" id="services-error" role="alert"></p>
           </fieldset>
-          <div class="total">Итого <output aria-label="Стоимость выбранных работ в рублях"></output></div>
-          <button type="submit" disabled><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Сохранить согласование</button>
+          <div class="total">Итого <output id="total" aria-label="Стоимость выбранных работ"></output></div>
+          <button type="submit"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Сохранить согласование</button>
         </form>
+        <div id="receipt" role="status" hidden></div>
+        <noscript>Для работы журнала включите JavaScript в браузере.</noscript>
       </section>
     </div>
 
     <section class="panel report" id="report" aria-labelledby="report-title">
       <div class="panel-heading">
         <h2 id="report-title">Просрочки <span class="count">2</span></h2>
-        <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>На конец 22.11.2026</span>
+        <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Снимок на конец 22.11.2026</span>
       </div>
       <table aria-labelledby="report-title">
         <thead>
@@ -287,7 +152,7 @@
       </table>
     </section>
     <footer>
-      <span>Время указано по Владивостоку.</span>
+      <span>Учебная версия · При перезагрузке изменения сбросятся.</span>
       <a href="#top">Наверх <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
     </footer>
   </main>
