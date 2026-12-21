@@ -1,5 +1,5 @@
 -- Вывожу 10 последних заявок, чтобы приёмщик сразу видел, кто и что принёс.
--- На тестовых данных первой идёт заявка №24, последней — №15.
+-- На тестовых данных первой идёт заявка №24, последней - №15.
 -- В ДЗ 7 покажу этот список на странице приёмки.
 SELECT r.id AS order_id, r.received_at, d.inventory_code, d.model,
        c.full_name AS client_name, e.full_name AS employee_name
@@ -11,7 +11,7 @@ ORDER BY r.received_at DESC, r.id DESC
 LIMIT 10;
 
 -- Ищу по названию модели среди заявок, которые ещё в работе.
--- По 'lenovo' нашлись заявки №21 и №23, а по 'asus' — только №9.
+-- По 'lenovo' нашлись заявки №21 и №23, а по 'asus' - только №9.
 WITH input(fragment) AS (VALUES ('lenovo'))
 SELECT r.id AS order_id, d.inventory_code, d.model, r.problem_description
 FROM repair_orders AS r

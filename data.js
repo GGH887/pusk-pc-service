@@ -1,4 +1,4 @@
-// Тестовые данные из seed.sql. Время мастерской — UTC+10.
+// Тестовые данные из seed.sql. Время мастерской - UTC+10.
 const initialData = {
   clients: [
     { id: 1, full_name: "Алина Соколова" },

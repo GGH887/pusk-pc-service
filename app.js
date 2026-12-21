@@ -39,7 +39,7 @@ function agree(db, id, date, time, items) {
       return { field: "services", error: "Работа уже есть в заявке. Укажите количество в одной строке." };
     }
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 2147483647) {
-      return { field: "qty-" + service_type_id, error: "«" + service.name + "» — введите целое количество от 1 до 2 147 483 647." };
+      return { field: "qty-" + service_type_id, error: "«" + service.name + "» - введите целое количество от 1 до 2 147 483 647." };
     }
     used.add(service_type_id);
     additions.push({ repair_order_id: id, service_type_id, quantity, unit_price: service.base_price });
@@ -126,7 +126,7 @@ function updateTotal() {
     ...item, unit_price: byId(db.service_types, item.service_type_id)?.base_price
   }));
   el("total").value = lines.every(line => Number.isInteger(line.quantity) && line.quantity > 0
-    && line.quantity <= 2147483647) ? money(total(lines)) : "—";
+    && line.quantity <= 2147483647) ? money(total(lines)) : "-";
 }
 
 function fillForm(order) {
@@ -142,7 +142,7 @@ function fillForm(order) {
       <input id="work-${id}" type="checkbox" value="${id}" ${[1, 19].includes(id) ? "checked" : ""}>
       <label for="work-${id}">${service.name}</label>
       <input class="qty" id="qty-${id}" type="number" value="1" min="1" step="1"
-        aria-label="Количество — ${service.name}" aria-describedby="services-error">
+        aria-label="Количество - ${service.name}" aria-describedby="services-error">
       <span class="price">${money(service.base_price)}</span>
     </div>`;
   }).join("");
