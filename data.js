@@ -34,7 +34,7 @@ const initialData = {
     { id: 9, full_name: "Олег Гусев" },
     { id: 10, full_name: "Елизавета Котова" },
     { id: 11, full_name: "Григорий Ковалёв" },
-    { id: 12, full_name: "Полина Кузнецова" },
+    { id: 12, full_name: "Артур Ревякин" },
     { id: 13, full_name: "Сергей Гордеев" },
     { id: 14, full_name: "Инна Захарова" },
     { id: 15, full_name: "Богдан Ефремов" },
